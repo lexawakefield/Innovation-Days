@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brooks Running — Glycerin 23 | Compare</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+    :root {
+      --black: #111111;
+      --white: #ffffff;
+      --gray-bg: #f4f4f4;
+      --gray-border: #e0e0e0;
+      --gray-text: #555555;
+      --lime: #0057A8;
+      --lime-dark: #004a90;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--black);
+      background: var(--white);
+      min-height: 100vh;
+    }
+
+    /* ── NAV ─────────────────────────────────────────────── */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      height: 64px;
+      border-bottom: 1px solid var(--gray-border);
+      position: sticky;
+      top: 0;
+      background: var(--white);
+      z-index: 100;
+    }
+    .nav-logo {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .nav-links li { cursor: pointer; opacity: 0.7; }
+    .nav-links li:hover { opacity: 1; }
+    .nav-right { display: flex; gap: 20px; align-items: center; }
+    .nav-icon { font-size: 1.1rem; cursor: pointer; opacity: 0.7; }
+    .nav-icon:hover { opacity: 1; }
+
+    /* ── BREADCRUMB ──────────────────────────────────────── */
+    .breadcrumb {
+      padding: 12px 40px;
+      font-size: 0.78rem;
+      color: var(--gray-text);
+      border-bottom: 1px solid var(--gray-border);
+    }
+    .breadcrumb span { margin: 0 6px; }
+
+    /* ── PDP LAYOUT ─────────────────────────────────────── */
+    .pdp {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 36px 40px 48px;
+      align-items: start;
+    }
+
+    /* Gallery */
+    .pdp-gallery { display: flex; flex-direction: column; gap: 12px; position: sticky; top: 80px; }
+    .pdp-main-img {
+      background: var(--gray-bg);
+      border-radius: 8px;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7rem;
+    }
+    .pdp-thumbs { display: flex; gap: 8px; }
+    .pdp-thumb {
+      flex: 1;
+      aspect-ratio: 1;
+      background: var(--gray-bg);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color 0.15s;
+    }
+    .pdp-thumb.active { border-color: var(--black); }
+    .pdp-thumb:hover { border-color: #aaa; }
+
+    /* Info panel */
+    .pdp-info { display: flex; flex-direction: column; gap: 20px; }
+
+    .pdp-rating {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pdp-stars { color: #f5a623; font-size: 0.9rem; letter-spacing: 1px; }
+    .pdp-review-count {
+      font-size: 0.82rem;
+      color: var(--gray-text);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+    .pdp-review-count:hover { color: var(--black); }
+
+    .pdp-badge {
+      display: inline-block;
+      background: var(--lime);
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 4px 10px;
+      border-radius: 2px;
+      width: fit-content;
+    }
+
+    .pdp-name {
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin: -4px 0;
+    }
+
+    .pdp-tagline {
+      font-size: 0.92rem;
+      color: var(--gray-text);
+      line-height: 1.6;
+    }
+
+    .pdp-price {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    /* Selectors */
+    .pdp-selector { display: flex; flex-direction: column; gap: 10px; }
+
+    .pdp-selector-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+    .pdp-selector-label span {
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--gray-text);
+    }
+
+    .pdp-color-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pdp-color-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+      outline-offset: 3px;
+    }
+    .pdp-color-dot:hover { transform: scale(1.15); }
+    .pdp-color-dot.active { border-color: var(--black); }
+
+    .pdp-size-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .pdp-size-btn {
+      padding: 10px 4px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1.5px solid var(--gray-border);
+      border-radius: 4px;
+      cursor: pointer;
+      background: var(--white);
+      font-family: inherit;
+      transition: all 0.12s;
+    }
+    .pdp-size-btn:hover { border-color: var(--black); }
+    .pdp-size-btn.active { background: var(--black); color: var(--white); border-color: var(--black); }
+    .pdp-size-btn.sold-out { color: #ccc; border-color: #eee; cursor: not-allowed; text-decoration: line-through; }
+
+    .pdp-width-row { display: flex; gap: 8px; }
+    .pdp-width-btn {
+      flex: 1;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1.5px solid var(--gray-border);
+      border-radius: 4px;
+      cursor: pointer;
+      background: var(--white);
+      font-family: inherit;
+      transition: all 0.12s;
+      line-height: 1.3;
+    }
+    .pdp-width-btn .width-code { display: block; font-size: 1rem; font-weight: 800; }
+    .pdp-width-btn:hover { border-color: var(--black); }
+    .pdp-width-btn.active { background: var(--black); color: var(--white); border-color: var(--black); }
+
+    /* CTAs */
+    .pdp-cta-row { display: flex; gap: 10px; }
+    .pdp-add-to-cart {
+      flex: 1;
+      padding: 16px;
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s;
+    }
+    .pdp-add-to-cart:hover { background: #333; }
+    .pdp-add-to-cart:disabled { background: #ccc; cursor: not-allowed; }
+
+    .pdp-wishlist-btn {
+      padding: 16px 18px;
+      border: 1.5px solid var(--gray-border);
+      border-radius: 4px;
+      background: var(--white);
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .pdp-wishlist-btn:hover { border-color: var(--black); }
+
+    .pdp-shipping {
+      font-size: 0.82rem;
+      color: #2a7a2a;
+      font-weight: 600;
+    }
+
+    /* Features */
+    .pdp-features h3 {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+    .pdp-features ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pdp-features li {
+      font-size: 0.875rem;
+      color: #333;
+      padding-left: 18px;
+      position: relative;
+      line-height: 1.45;
+    }
+    .pdp-features li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--lime);
+      font-weight: 900;
+    }
+
+    /* Accordion */
+    .pdp-accordion { border-top: 1px solid var(--gray-border); }
+    .pdp-accordion:last-child { border-bottom: 1px solid var(--gray-border); }
+    .pdp-accordion-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      cursor: pointer;
+      user-select: none;
+    }
+    .pdp-accordion-header:hover { color: #444; }
+    .pdp-accordion-icon { font-size: 1.1rem; font-weight: 300; transition: transform 0.2s; }
+    .pdp-accordion.open .pdp-accordion-icon { transform: rotate(45deg); }
+    .pdp-accordion-body {
+      display: none;
+      padding-bottom: 16px;
+    }
+    .pdp-accordion.open .pdp-accordion-body { display: block; }
+
+    .pdp-spec-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .pdp-spec-table tr { border-bottom: 1px solid var(--gray-border); }
+    .pdp-spec-table td { padding: 8px 0; }
+    .pdp-spec-table td:first-child { font-weight: 700; width: 45%; color: #555; }
+
+    .pdp-review { padding: 12px 0; border-bottom: 1px solid var(--gray-border); }
+    .pdp-review:last-child { border-bottom: none; }
+    .pdp-review-header { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+    .pdp-review-stars { color: #f5a623; font-size: 0.8rem; }
+    .pdp-review-author { font-size: 0.8rem; font-weight: 700; }
+    .pdp-review-date { font-size: 0.75rem; color: #aaa; margin-left: auto; }
+    .pdp-review-text { font-size: 0.85rem; color: #444; line-height: 1.5; }
+
+    /* ── DIVIDER ─────────────────────────────────────────── */
+    .section-divider {
+      max-width: 1200px;
+      margin: 20px auto 0;
+      border: none;
+      border-top: 1px solid var(--gray-border);
+    }
+
+    /* ── COMPARE SECTION ─────────────────────────────────── */
+    .compare-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 48px 40px 80px;
+    }
+
+    .compare-title {
+      font-size: 2rem;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: -0.04em;
+      margin-bottom: 28px;
+    }
+
+    /* ── AI INPUT ─────────────────────────────────────────── */
+    .ai-input-wrapper {
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+
+    .ai-input-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gray-text);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .ai-input-row {
+      display: flex;
+      gap: 0;
+      border: 2px solid var(--black);
+      border-radius: 6px;
+      overflow: hidden;
+      transition: box-shadow 0.2s;
+    }
+
+    .ai-input-row:focus-within {
+      box-shadow: 0 0 0 3px var(--lime);
+    }
+
+    .ai-input {
+      flex: 1;
+      padding: 16px 20px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      border: none;
+      outline: none;
+      background: var(--white);
+      color: var(--black);
+    }
+
+    .ai-input::placeholder {
+      color: #aaa;
+    }
+
+    .ai-submit {
+      padding: 16px 28px;
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+
+    .ai-submit:hover { background: #333; }
+    .ai-submit:active { background: #000; }
+
+    .ai-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #aaa;
+      margin-top: 10px;
+    }
+    .ai-hint span {
+      color: var(--gray-text);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      margin: 0 6px;
+    }
+    .ai-hint span:hover { color: var(--black); }
+
+    /* ── THINKING STATE ───────────────────────────────────── */
+    .ai-thinking {
+      display: none;
+      text-align: center;
+      padding: 32px;
+    }
+    .ai-thinking.active { display: block; }
+    .thinking-dots {
+      display: inline-flex;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .thinking-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--black);
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+    .thinking-dot:nth-child(2) { animation-delay: 0.2s; }
+    .thinking-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes pulse {
+      0%, 80%, 100% { opacity: 0.2; transform: scale(0.8); }
+      40% { opacity: 1; transform: scale(1); }
+    }
+    .thinking-label {
+      font-size: 0.875rem;
+      color: var(--gray-text);
+      font-style: italic;
+    }
+
+    /* ── RESULT HEADER ───────────────────────────────────── */
+    .result-header {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--gray-border);
+    }
+    .result-header.active { display: flex; }
+    .result-query-label {
+      font-size: 0.8rem;
+      color: var(--gray-text);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .result-query-text {
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--black);
+    }
+    .result-reset {
+      font-size: 0.8rem;
+      color: var(--gray-text);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      border: none;
+      background: none;
+      font-family: inherit;
+    }
+    .result-reset:hover { color: var(--black); }
+
+    /* ── COMPARE TABLE ───────────────────────────────────── */
+    #compareTable {
+      transition: opacity 0.25s ease;
+    }
+    #compareTable.fading { opacity: 0; }
+
+    /* Product header row */
+    .products-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin-bottom: 0;
+    }
+
+    .product-card {
+      padding: 20px 16px 24px;
+      position: relative;
+    }
+
+    .product-card-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 4px 8px;
+      margin-bottom: 12px;
+      border: 1px solid var(--gray-border);
+      border-radius: 2px;
+      min-height: 24px;
+    }
+
+    .product-card-tag.highlight {
+      background: var(--lime);
+      border-color: var(--lime-dark);
+      color: var(--white);
+    }
+
+    .product-card-tag.empty {
+      opacity: 0;
+    }
+
+    .shoe-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: var(--gray-bg);
+      border-radius: 6px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .shoe-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--gray-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .shoe-img-emoji { font-size: 4rem; }
+    .shoe-img-name { display: none; }
+
+    .product-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .product-price {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .product-shop-btn {
+      display: inline-block;
+      padding: 9px 18px;
+      background: transparent;
+      border: 2px solid var(--black);
+      color: var(--black);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 4px;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .product-shop-btn:hover {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    /* Spec rows */
+    .specs-block {
+      border-top: 2px solid var(--black);
+    }
+
+    .spec-row {
+      border-bottom: 1px solid var(--gray-border);
+    }
+
+    .spec-row-label {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--white);
+    }
+
+    .spec-cat {
+      grid-column: 1 / -1;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 14px 16px 6px;
+      color: var(--black);
+    }
+
+    .spec-values-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+    }
+
+    .spec-value {
+      padding: 4px 16px 16px;
+      font-size: 0.875rem;
+      color: #333;
+      line-height: 1.4;
+    }
+
+    /* Highlight first column */
+    .product-card:first-child {
+      background: #fafafa;
+    }
+    .spec-value:first-child {
+      background: #fafafa;
+    }
+    .spec-cat {
+      background: #fafafa;
+    }
+
+    /* ── COLOR SWATCHES ─────────────────────────────────── */
+    .color-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .color-swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0,0,0,0.12);
+      flex-shrink: 0;
+      transition: transform 0.15s;
+      cursor: default;
+    }
+    .color-swatch:hover { transform: scale(1.25); }
+    .color-swatch-more {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gray-text);
+      white-space: nowrap;
+      margin-left: 2px;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    .footer-bar {
+      border-top: 1px solid var(--gray-border);
+      padding: 20px 40px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-logo">Brooks</div>
+    <ul class="nav-links">
+      <li>Men's</li>
+      <li>Women's</li>
+      <li>Kids'</li>
+      <li>Run Club</li>
+      <li>Sale</li>
+    </ul>
+    <div class="nav-right">
+      <span class="nav-icon">🔍</span>
+      <span class="nav-icon">♡</span>
+      <span class="nav-icon">🛒</span>
+    </div>
+  </nav>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    Men's<span>›</span>Running Shoes<span>›</span>Road Running<span>›</span><strong>Glycerin 23</strong>
+  </div>
+
+  <!-- PDP -->
+  <div class="pdp">
+
+    <!-- LEFT: Gallery -->
+    <div class="pdp-gallery">
+      <div class="pdp-main-img">👟</div>
+      <div class="pdp-thumbs">
+        <div class="pdp-thumb active">👟</div>
+        <div class="pdp-thumb">👟</div>
+        <div class="pdp-thumb">👟</div>
+        <div class="pdp-thumb">👟</div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Info -->
+    <div class="pdp-info">
+
+      <!-- Rating -->
+      <div class="pdp-rating">
+        <span class="pdp-stars">★★★★★</span>
+        <span class="pdp-review-count">4.7 · 1,243 Reviews</span>
+      </div>
+
+      <span class="pdp-badge">Best Seller</span>
+
+      <h1 class="pdp-name">Men's Glycerin 23</h1>
+      <p class="pdp-tagline">Our plushest daily trainer yet. DNA LOFT v3 cushioning delivers a buttery-soft landing on every stride — whether you're logging easy miles or going long.</p>
+      <p class="pdp-price">$175.00</p>
+
+      <!-- Color -->
+      <div class="pdp-selector">
+        <div class="pdp-selector-label">Color: <span id="selectedColor">White / Nightlife</span></div>
+        <div class="pdp-color-row" id="pdpColorRow">
+          <!-- rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Size -->
+      <div class="pdp-selector">
+        <div class="pdp-selector-label">Size (US Men's): <span id="selectedSize">Select a size</span></div>
+        <div class="pdp-size-grid">
+          <button class="pdp-size-btn sold-out">7</button>
+          <button class="pdp-size-btn" onclick="selectSize(this, '7.5')">7.5</button>
+          <button class="pdp-size-btn" onclick="selectSize(this, '8')">8</button>
+          <button class="pdp-size-btn" onclick="selectSize(this, '8.5')">8.5</button>
+          <button class="pdp-size-btn" onclick="selectSize(this, '9')">9</button>
+          <button class="pdp-size-btn" onclick="selectSize(this, '9.5')">9.5</button>
+          <button class="pdp-size-btn" onclick="selectSize(this, '10')">10</button>
+          <button class="pdp-size-btn" onclick="selectSize(this, '10.5')">10.5</button>
+          <button class="pdp-size-btn" onclick="selectSize(this, '11')">11</button>
+          <button class="pdp-size-btn" onclick="selectSize(this, '11.5')">11.5</button>
+          <button class="pdp-size-btn" onclick="selectSize(this, '12')">12</button>
+          <button class="pdp-size-btn" onclick="selectSize(this, '12.5')">12.5</button>
+          <button class="pdp-size-btn" onclick="selectSize(this, '13')">13</button>
+          <button class="pdp-size-btn sold-out">14</button>
+          <button class="pdp-size-btn" onclick="selectSize(this, '15')">15</button>
+        </div>
+      </div>
+
+      <!-- Width -->
+      <div class="pdp-selector">
+        <div class="pdp-selector-label">Width</div>
+        <div class="pdp-width-row">
+          <button class="pdp-width-btn active" onclick="selectWidth(this)"><span class="width-code">D</span>Standard</button>
+          <button class="pdp-width-btn" onclick="selectWidth(this)"><span class="width-code">2E</span>Wide</button>
+          <button class="pdp-width-btn" onclick="selectWidth(this)"><span class="width-code">4E</span>X-Wide</button>
+        </div>
+      </div>
+
+      <!-- CTAs -->
+      <div class="pdp-cta-row">
+        <button class="pdp-add-to-cart" id="addToCartBtn">Select a Size</button>
+        <button class="pdp-wishlist-btn" title="Save to Wishlist">♡</button>
+      </div>
+      <p class="pdp-shipping">✓ Free shipping &amp; free returns on orders $50+</p>
+
+      <!-- Key Features -->
+      <div class="pdp-features">
+        <h3>Key Features</h3>
+        <ul>
+          <li>DNA LOFT v3 midsole — buttery-soft cushioning that never bottoms out</li>
+          <li>Engineered mesh upper — lightweight and breathable over long miles</li>
+          <li>36mm / 28mm stack height — maximum underfoot protection</li>
+          <li>8mm heel-to-toe drop — balanced for heel and midfoot strikers</li>
+          <li>Segmented crash pad — smooth heel-to-toe transitions on any surface</li>
+        </ul>
+      </div>
+
+      <!-- Accordion: Specs -->
+      <div class="pdp-accordion">
+        <div class="pdp-accordion-header" onclick="toggleAccordion(this.parentElement)">
+          Full Specifications <span class="pdp-accordion-icon">+</span>
+        </div>
+        <div class="pdp-accordion-body">
+          <table class="pdp-spec-table">
+            <tr><td>Weight</td><td>10.6oz / 300.5g (men's size 9)</td></tr>
+            <tr><td>Heel Drop</td><td>8mm</td></tr>
+            <tr><td>Stack Height</td><td>36mm heel / 28mm toe</td></tr>
+            <tr><td>Upper</td><td>Engineered mesh</td></tr>
+            <tr><td>Midsole</td><td>DNA LOFT v3</td></tr>
+            <tr><td>Outsole</td><td>Blown rubber with HPR Plus</td></tr>
+            <tr><td>Fit</td><td>Balanced / Neutral</td></tr>
+            <tr><td>Best For</td><td>Road Running, Everyday Runs, Long Runs</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Accordion: Reviews -->
+      <div class="pdp-accordion">
+        <div class="pdp-accordion-header" onclick="toggleAccordion(this.parentElement)">
+          Reviews (1,243) <span class="pdp-accordion-icon">+</span>
+        </div>
+        <div class="pdp-accordion-body">
+          <div class="pdp-review">
+            <div class="pdp-review-header">
+              <span class="pdp-review-stars">★★★★★</span>
+              <span class="pdp-review-author">Sarah M.</span>
+              <span class="pdp-review-date">June 2025</span>
+            </div>
+            <p class="pdp-review-text">Best running shoes I've owned. My knees thank me after every long run. The cushioning is genuinely different — nothing I've tried compares.</p>
+          </div>
+          <div class="pdp-review">
+            <div class="pdp-review-header">
+              <span class="pdp-review-stars">★★★★★</span>
+              <span class="pdp-review-author">James K.</span>
+              <span class="pdp-review-date">May 2025</span>
+            </div>
+            <p class="pdp-review-text">Plush but still responsive. Perfect for my 60-mile weeks. I've been on Brooks for 8 years and the Glycerin 23 is the best version yet.</p>
+          </div>
+          <div class="pdp-review">
+            <div class="pdp-review-header">
+              <span class="pdp-review-stars">★★★★☆</span>
+              <span class="pdp-review-author">Tyler R.</span>
+              <span class="pdp-review-date">April 2025</span>
+            </div>
+            <p class="pdp-review-text">Sizing runs true to fit. Ordered my usual 10.5 and they were perfect right out of the box. Would've given 5 stars but they took a few runs to break in.</p>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /pdp-info -->
+  </div><!-- /pdp -->
+
+  <hr class="section-divider" />
+
+  <!-- ════════════════════════════════════════════════
+       COMPARE SECTION  ← the redesign starts here
+       ════════════════════════════════════════════════ -->
+  <section class="compare-section">
+
+    <h2 class="compare-title">Compare</h2>
+
+    <!-- AI TEXT INPUT -->
+    <div class="ai-input-wrapper">
+      <label class="ai-input-label" for="compareInput">Let us help you find your fit</label>
+      <div class="ai-input-row">
+        <input
+          type="text"
+          class="ai-input"
+          id="compareInput"
+          placeholder="What are you looking for today?"
+          autocomplete="off"
+        />
+        <button class="ai-submit" id="compareSubmit">Compare</button>
+      </div>
+      <p class="ai-hint">
+        Try:
+        <span onclick="fillAndRun('I want something lightweight for racing')">lightweight for racing</span>
+        <span onclick="fillAndRun('I need maximum cushion for recovery runs')">maximum cushion</span>
+        <span onclick="fillAndRun('I want bold colors and a stylish look')">bold colors &amp; style</span>
+      </p>
+    </div>
+
+    <!-- THINKING STATE -->
+    <div class="ai-thinking" id="aiThinking">
+      <div class="thinking-dots">
+        <div class="thinking-dot"></div>
+        <div class="thinking-dot"></div>
+        <div class="thinking-dot"></div>
+      </div>
+      <p class="thinking-label" id="thinkingLabel">Finding your best matches...</p>
+    </div>
+
+    <!-- RESULT HEADER (shows query context after submit) -->
+    <div class="result-header" id="resultHeader">
+      <div>
+        <div class="result-query-label">Showing results for</div>
+        <div class="result-query-text" id="resultQueryText"></div>
+      </div>
+      <button class="result-reset" id="resetBtn">Reset to default</button>
+    </div>
+
+    <!-- COMPARE TABLE -->
+    <div id="compareTable">
+
+      <div class="products-row" id="productsRow">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="specs-block" id="specsBlock">
+        <!-- Rendered by JS -->
+      </div>
+
+    </div>
+
+  </section>
+
+  <div class="footer-bar">© 2025 Brooks Sports, Inc. — Prototype / Concept Only</div>
+
+  <!-- ════════════════════════════════════════════════
+       DATA + LOGIC
+       ════════════════════════════════════════════════ -->
+  <script>
+    // ─── PDP INTERACTIONS ────────────────────────────────────────────────────
+
+    const PDP_COLORS = [
+      { hex: "#c8f000", name: "White / Nightlife" },
+      { hex: "#111111", name: "Black / Ebony" },
+      { hex: "#1a3a8a", name: "Navy / Peacoat" },
+      { hex: "#4a90d9", name: "Blue / Marina" },
+      { hex: "#e8a0b0", name: "Pink / Quartz" },
+      { hex: "#888888", name: "Grey / Primer" },
+      { hex: "#cc3333", name: "Red / Fiery" },
+      { hex: "#9b59b6", name: "Violet / Purple" },
+      { hex: "#e87020", name: "Orange / Fiesta" },
+      { hex: "#40c8b0", name: "Teal / Atlantis" },
+      { hex: "#f5f0e8", name: "Ivory / Sand" },
+      { hex: "#2d6a2d", name: "Green / Forest" },
+    ];
+
+    let selectedColorIdx = 0;
+
+    function renderPdpColors() {
+      const row = document.getElementById('pdpColorRow');
+      row.innerHTML = PDP_COLORS.map((c, i) => `
+        <div class="pdp-color-dot ${i === selectedColorIdx ? 'active' : ''}"
+          style="background:${c.hex}; border: 2px solid ${i === selectedColorIdx ? '#111' : 'rgba(0,0,0,0.1)'};"
+          title="${c.name}"
+          onclick="selectColor(${i})">
+        </div>
+      `).join('');
+    }
+
+    function selectColor(i) {
+      selectedColorIdx = i;
+      document.getElementById('selectedColor').textContent = PDP_COLORS[i].name;
+      renderPdpColors();
+    }
+
+    renderPdpColors();
+
+    function selectSize(btn, size) {
+      document.querySelectorAll('.pdp-size-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('selectedSize').textContent = size;
+      const atcBtn = document.getElementById('addToCartBtn');
+      atcBtn.textContent = 'Add to Cart';
+      atcBtn.disabled = false;
+    }
+
+    function selectWidth(btn) {
+      document.querySelectorAll('.pdp-width-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function toggleAccordion(el) {
+      el.classList.toggle('open');
+    }
+
+    // ─── SHOE CATALOG ─────────────────────────────────────────────────────────
+    const SHOES = {
+      glycerin23: {
+        id: 'glycerin23',
+        name: "Glycerin 23",
+        price: "$175.00",
+        emoji: "👟",
+        colors: ["#e8f4e8", "#c8e8b0"],
+        swatches: ["#c8f000","#111111","#1a3a8a","#4a90d9","#e8a0b0","#888888","#cc3333","#9b59b6","#e87020","#40c8b0","#f5f0e8","#2d6a2d"],
+        specs: {
+          "Weight":           "10.6oz / 300.5g",
+          "Midsole Drop":     "8mm",
+          "Stack Height":     "36mm heel / 28mm toe",
+          "Cushion Level":    "Plush",
+          "Support":          "Balanced Support",
+          "Best For":         "Road Running, Everyday Runs, Long Runs",
+          "Available Colors": "12 colorways",
+          "Upper Material":   "Engineered mesh",
+          "Style Tags":       "Versatile, Classic, Everyday",
+          "Technology":       "DNA LOFT v3 midsole",
+        }
+      },
+      hyperion2: {
+        id: 'hyperion2',
+        name: "Hyperion 2",
+        price: "$160.00",
+        emoji: "👟",
+        colors: ["#fff8e8", "#ffe0b0"],
+        swatches: ["#ffffff","#111111","#e87020","#cc3333","#1a3a8a","#c8f000","#9b59b6","#888888"],
+        tag: "Lightest Pick",
+        specs: {
+          "Weight":           "6.0oz / 170g",
+          "Midsole Drop":     "5mm",
+          "Stack Height":     "27mm heel / 22mm toe",
+          "Cushion Level":    "Responsive & Firm",
+          "Support":          "Neutral",
+          "Best For":         "Racing, Tempo Runs, Speed Work",
+          "Available Colors": "8 colorways",
+          "Upper Material":   "Engineered mesh",
+          "Style Tags":       "Performance, Minimal, Race-Day",
+          "Technology":       "DNA FLASH midsole",
+        }
+      },
+      ghost17: {
+        id: 'ghost17',
+        name: "Ghost 17",
+        price: "$140.00",
+        emoji: "👟",
+        colors: ["#e8f0ff", "#b8d0f8"],
+        swatches: ["#ffffff","#111111","#1a3a8a","#e85080","#40c8b0","#e87020","#9b59b6","#cc3333","#c8f000","#888888","#f0e040","#5a3a1a","#4a90d9","#2d6a2d","#e8a0b0","#d4a0f0","#a0d0f0","#f5a0a0","#b0b0b0","#e8d0b0"],
+        tag: "Best Seller",
+        specs: {
+          "Weight":           "9.6oz / 272g",
+          "Midsole Drop":     "8mm",
+          "Stack Height":     "32mm heel / 24mm toe",
+          "Cushion Level":    "Balanced",
+          "Support":          "Neutral",
+          "Best For":         "Road Running, Everyday Runs, Treadmill",
+          "Available Colors": "20+ colorways",
+          "Upper Material":   "Engineered mesh",
+          "Style Tags":       "Versatile, Popular, Fan Favorite",
+          "Technology":       "DNA LOFT v2 midsole",
+        }
+      },
+      glycerinMax2: {
+        id: 'glycerinMax2',
+        name: "Glycerin Max 2",
+        price: "$200.00",
+        emoji: "👟",
+        colors: ["#1a1a1a", "#c8f000"],
+        swatches: ["#111111","#c8f000","#ffffff","#1a3a8a","#888888","#4a90d9"],
+        tag: "Max Cushion",
+        specs: {
+          "Weight":           "11.3oz / 320.3g",
+          "Midsole Drop":     "6mm",
+          "Stack Height":     "44mm heel / 38mm toe",
+          "Cushion Level":    "Maximum",
+          "Support":          "Max Support",
+          "Best For":         "Everyday Runs, Long Runs, Recovery Runs, Walking",
+          "Available Colors": "6 colorways",
+          "Upper Material":   "Engineered knit",
+          "Style Tags":       "Maximalist, Recovery, Premium",
+          "Technology":       "DNA LOFT v3 + rocker geometry",
+        }
+      },
+      glycerinFlex: {
+        id: 'glycerinFlex',
+        name: "Glycerin Flex",
+        price: "$170.00",
+        emoji: "👟",
+        colors: ["#f8fff0", "#d8f0a0"],
+        swatches: ["#c8f000","#ffffff","#111111","#4a90d9","#e85080","#888888","#e87020","#9b59b6","#40c8b0","#1a3a8a"],
+        specs: {
+          "Weight":           "9.1oz / 258.0g",
+          "Midsole Drop":     "6mm",
+          "Stack Height":     "34mm heel / 28mm toe",
+          "Cushion Level":    "Plush",
+          "Support":          "Flexible Support",
+          "Best For":         "Road Running, Everyday Runs, Workouts, Long Runs",
+          "Available Colors": "10 colorways",
+          "Upper Material":   "Engineered mesh",
+          "Style Tags":       "Flexible, Adaptive, Gym-Ready",
+          "Technology":       "DNA LOFT v3 + Flex foam",
+        }
+      },
+      adrenalineGTS24: {
+        id: 'adrenalineGTS24',
+        name: "Adrenaline GTS 24",
+        price: "$140.00",
+        emoji: "👟",
+        colors: ["#e8f0ff", "#88aaee"],
+        swatches: ["#ffffff","#111111","#1a3a8a","#e85080","#cc3333","#40c8b0","#e87020","#9b59b6","#888888","#c8f000","#4a90d9","#2d6a2d","#f5f0e8","#5a3a1a","#e8d0b0","#d4a0f0"],
+        tag: "Best for Support",
+        specs: {
+          "Weight":           "10.3oz / 292g",
+          "Midsole Drop":     "8mm",
+          "Stack Height":     "30mm heel / 22mm toe",
+          "Cushion Level":    "Balanced",
+          "Support":          "GuideRails® Motion Control",
+          "Best For":         "Everyday Runs, Overpronation, Long Runs",
+          "Available Colors": "16+ colorways",
+          "Upper Material":   "Engineered mesh",
+          "Style Tags":       "Supportive, Classic, Reliable",
+          "Technology":       "GuideRails® + DNA LOFT v2",
+        }
+      },
+      levitate7: {
+        id: 'levitate7',
+        name: "Levitate 7",
+        price: "$180.00",
+        emoji: "👟",
+        colors: ["#e8f8f4", "#80ddc8"],
+        swatches: ["#40c8b0","#111111","#1a3a8a","#e87020","#cc3333","#9b59b6","#888888","#f0e040","#e85080","#ffffff","#c8f000","#4a90d9","#5a3a1a","#2d6a2d"],
+        tag: "Most Energizing",
+        specs: {
+          "Weight":           "10.2oz / 289g",
+          "Midsole Drop":     "8mm",
+          "Stack Height":     "34mm heel / 26mm toe",
+          "Cushion Level":    "Energizing",
+          "Support":          "Neutral",
+          "Best For":         "Road Running, Everyday Runs, Workouts",
+          "Available Colors": "14 colorways",
+          "Upper Material":   "FitKnit upper",
+          "Style Tags":       "Bold, High-Energy, Stylish",
+          "Technology":       "DNA AMP midsole",
+        }
+      },
+    };
+
+    // ─── SCENARIOS ────────────────────────────────────────────────────────────
+    const SCENARIOS = [
+      {
+        name: "speed",
+        keywords: ["light", "fast", "race", "racing", "speed", "quick", "pr", "5k", "10k", "marathon", "tempo", "performance", "run fast"],
+        thinkingText: "Finding your fastest matches...",
+        shoes: ["glycerin23", "hyperion2", "ghost17"],
+        rows: ["Weight", "Midsole Drop", "Stack Height", "Cushion Level", "Best For"],
+        resultNote: "Ranked by weight — lighter options highlighted.",
+      },
+      {
+        name: "cushion",
+        keywords: ["cushion", "plush", "soft", "recovery", "comfortable", "comfort", "max", "cloud", "cozy", "joint", "knee", "pain", "sore"],
+        thinkingText: "Finding your softest matches...",
+        shoes: ["glycerin23", "glycerinMax2", "glycerinFlex"],
+        rows: ["Cushion Level", "Stack Height", "Support", "Weight", "Best For"],
+        resultNote: "Ranked by cushion level.",
+      },
+      {
+        name: "style",
+        keywords: ["color", "colorful", "style", "stylish", "look", "fashion", "design", "aesthetic", "cool", "bold", "cute", "pretty", "sleek", "trendy", "bright"],
+        thinkingText: "Finding your most stylish options...",
+        shoes: ["glycerin23", "levitate7", "ghost17"],
+        rows: ["Available Colors", "Style Tags", "Upper Material", "Best For", "Price"],
+        resultNote: "Sorted by color range and style versatility.",
+      },
+      {
+        name: "support",
+        keywords: ["support", "stability", "pronation", "overpronation", "flat", "arch", "guide", "motion control", "structured"],
+        thinkingText: "Finding your best-supported matches...",
+        shoes: ["glycerin23", "adrenalineGTS24", "glycerinMax2"],
+        rows: ["Support", "Cushion Level", "Best For", "Weight", "Technology"],
+        resultNote: "Sorted by support level.",
+      },
+      {
+        name: "everyday",
+        keywords: ["everyday", "daily", "training", "versatile", "all-around", "walk", "work", "office", "gym", "cross", "general", "regular", "commute"],
+        thinkingText: "Finding your most versatile matches...",
+        shoes: ["glycerin23", "ghost17", "adrenalineGTS24"],
+        rows: ["Best For", "Weight", "Cushion Level", "Support", "Midsole Drop"],
+        resultNote: "Sorted by everyday versatility.",
+      },
+    ];
+
+    const DEFAULT_SCENARIO = {
+      shoes: ["glycerin23", "glycerinFlex", "glycerinMax2"],
+      rows: ["Midsole Drop", "Best For", "Weight", "Support"],
+    };
+
+    // ─── STATE ────────────────────────────────────────────────────────────────
+    let currentQuery = null;
+
+    // ─── INIT ─────────────────────────────────────────────────────────────────
+    renderTable(DEFAULT_SCENARIO, null);
+
+    document.getElementById('compareSubmit').addEventListener('click', handleCompare);
+    document.getElementById('compareInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handleCompare();
+    });
+    document.getElementById('resetBtn').addEventListener('click', resetTable);
+
+    // ─── HELPER: fill input + auto-run (for hint chips) ───────────────────────
+    function fillAndRun(text) {
+      document.getElementById('compareInput').value = text;
+      handleCompare();
+    }
+
+    // ─── HANDLE COMPARE ───────────────────────────────────────────────────────
+    function handleCompare() {
+      const input = document.getElementById('compareInput').value.trim();
+      if (!input) return;
+      currentQuery = input;
+
+      const lower = input.toLowerCase();
+      let matched = null;
+      let topScore = 0;
+
+      for (const s of SCENARIOS) {
+        let score = 0;
+        for (const kw of s.keywords) {
+          if (lower.includes(kw)) score += kw.length; // longer keyword = more specific match
+        }
+        if (score > topScore) { topScore = score; matched = s; }
+      }
+
+      const scenario = matched || { ...DEFAULT_SCENARIO, thinkingText: "Finding your best matches..." };
+      const thinkingText = scenario.thinkingText || "Finding your best matches...";
+
+      // Show thinking
+      const thinking = document.getElementById('aiThinking');
+      document.getElementById('thinkingLabel').textContent = thinkingText;
+      thinking.classList.add('active');
+
+      const table = document.getElementById('compareTable');
+      table.classList.add('fading');
+
+      setTimeout(() => {
+        thinking.classList.remove('active');
+        table.classList.remove('fading');
+        renderTable(scenario, input);
+      }, 1400);
+    }
+
+    // ─── RESET ────────────────────────────────────────────────────────────────
+    function resetTable() {
+      currentQuery = null;
+      document.getElementById('compareInput').value = '';
+      document.getElementById('resultHeader').classList.remove('active');
+      renderTable(DEFAULT_SCENARIO, null);
+    }
+
+    // ─── RENDER TABLE ─────────────────────────────────────────────────────────
+    function renderTable(scenario, query) {
+      const shoeIds = scenario.shoes || DEFAULT_SCENARIO.shoes;
+      const rows = scenario.rows || DEFAULT_SCENARIO.rows;
+      const shoes = shoeIds.map(id => SHOES[id]);
+
+      // Result header
+      const resultHeader = document.getElementById('resultHeader');
+      const resultQueryText = document.getElementById('resultQueryText');
+      if (query) {
+        resultQueryText.textContent = `"${query}"`;
+        resultHeader.classList.add('active');
+      } else {
+        resultHeader.classList.remove('active');
+      }
+
+      // Product cards
+      const productsRow = document.getElementById('productsRow');
+      productsRow.innerHTML = shoes.map((shoe, i) => {
+        const isCurrentPage = shoe.id === 'glycerin23';
+        const tag = isCurrentPage ? 'On This Page' : (shoe.tag || '');
+        const tagClass = isCurrentPage ? 'product-card-tag highlight' : (tag ? 'product-card-tag' : 'product-card-tag empty');
+        const [colorA, colorB] = shoe.colors;
+
+        return `
+          <div class="product-card">
+            <div class="${tagClass}">${tag || '&nbsp;'}</div>
+            <div class="shoe-img">
+              <div class="shoe-img-overlay" style="--shoe-color-a: ${colorA}; --shoe-color-b: ${colorB};">
+                <div class="shoe-img-emoji">${shoe.emoji}</div>
+                <div class="shoe-img-name">${shoe.name}</div>
+              </div>
+            </div>
+            <div class="product-name">${shoe.name}</div>
+            <div class="product-price">${shoe.price}</div>
+            <button class="product-shop-btn">Shop Now</button>
+          </div>
+        `;
+      }).join('');
+
+      // Spec rows
+      const specsBlock = document.getElementById('specsBlock');
+      specsBlock.innerHTML = rows.map(row => {
+        const isColorRow = row === 'Available Colors';
+
+        const cells = shoes.map(shoe => {
+          if (isColorRow && shoe.swatches && shoe.swatches.length) {
+            const MAX_SHOWN = 8;
+            const shown = shoe.swatches.slice(0, MAX_SHOWN);
+            const extra = shoe.swatches.length - MAX_SHOWN;
+            const dots = shown.map(c =>
+              `<span class="color-swatch" style="background:${c};" title="${c}"></span>`
+            ).join('');
+            const moreLabel = extra > 0
+              ? `<span class="color-swatch-more">+${extra} more</span>`
+              : '';
+            return `<div class="spec-value"><div class="color-swatches">${dots}${moreLabel}</div></div>`;
+          }
+          return `<div class="spec-value">${shoe.specs[row] || '—'}</div>`;
+        }).join('');
+
+        return `
+          <div class="spec-row">
+            <div class="spec-cat">${row.toUpperCase()}</div>
+            <div class="spec-values-row">${cells}</div>
+          </div>
+        `;
+      }).join('');
+    }
+  </script>
+
+</body>
+</html>
